@@ -1,0 +1,210 @@
+[
+    {
+        "id": "a241a013728b1cef",
+        "type": "tab",
+        "label": "Kitchen LED",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "10a536f8c6ac27db",
+        "type": "noraf-light",
+        "z": "a241a013728b1cef",
+        "devicename": "Kitchen",
+        "lightcolor": false,
+        "brightnesscontrol": true,
+        "commandonlycolor": false,
+        "turnonwhenbrightnesschanges": false,
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "statepayload": true,
+        "brightnessoverride": "",
+        "roomhint": "",
+        "name": "",
+        "colortype": "hsv",
+        "nora": "e0c26efd17da9bed",
+        "topic": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "temperaturemin": "2700",
+        "temperaturemax": "5500",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "x": 820,
+        "y": 400,
+        "wires": [
+            [
+                "79042eeb8ec488df",
+                "22f2d796856814f0"
+            ]
+        ]
+    },
+    {
+        "id": "79042eeb8ec488df",
+        "type": "debug",
+        "z": "a241a013728b1cef",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "60c73083974b2218",
+        "type": "mqtt in",
+        "z": "a241a013728b1cef",
+        "name": "",
+        "topic": "device/esp8266-C4:5B:BE:62:A1:E3/update",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "1af087c51c334ff4",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 350,
+        "y": 360,
+        "wires": [
+            [
+                "7ddd55ca06cdc2a6",
+                "dec00762d3ad666e"
+            ]
+        ]
+    },
+    {
+        "id": "7ddd55ca06cdc2a6",
+        "type": "debug",
+        "z": "a241a013728b1cef",
+        "name": "debug 2",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "dec00762d3ad666e",
+        "type": "function",
+        "z": "a241a013728b1cef",
+        "name": "function 1",
+        "func": "const payload = msg.payload;\nconst brightness = Number(String(payload).replace(\"[BRIGHTNESS]\", ''));\n\nreturn {\n    payload: {\n        online: true,\n        on: brightness !== 0,\n        brightness: brightness,\n    }\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 400,
+        "wires": [
+            [
+                "10a536f8c6ac27db"
+            ]
+        ]
+    },
+    {
+        "id": "2885dc951b46970a",
+        "type": "mqtt out",
+        "z": "a241a013728b1cef",
+        "name": "",
+        "topic": "device/esp8266-C4:5B:BE:62:A1:E3",
+        "qos": "2",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "1af087c51c334ff4",
+        "x": 1270,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "22f2d796856814f0",
+        "type": "function",
+        "z": "a241a013728b1cef",
+        "name": "function 2",
+        "func": "let brightness = msg.payload?.brightness ?? 100;\nconst on = msg.payload?.on ?? true;\n\nif (!on) {\n    brightness = 0;\n}\n\nconst mqttBrightness = `[BRIGHTNESS]${brightness}`;\n\nreturn { payload: mqttBrightness };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 440,
+        "wires": [
+            [
+                "2885dc951b46970a"
+            ]
+        ]
+    },
+    {
+        "id": "e0c26efd17da9bed",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "Cluj",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": true
+    },
+    {
+        "id": "1af087c51c334ff4",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "rpetrovan2.go.ro",
+        "port": 1883,
+        "clientid": "NodeRED",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b7657742103f3bcb",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-smartnora": "1.25.0"
+        }
+    }
+]
