@@ -42,7 +42,7 @@ const char *password = "#785_beta";
 // MQTT Broker settings
 const char *mqtt_broker = "rpetrovan2.go.ro";                             // EMQX broker endpoint
 const char *mqtt_username = "pedroSmartHome";                             // MQTT username for authentication
-const char *mqtt_password = "paradiseIsSomethingYouHaveToBuildYourself";  // MQTT password for authentication
+const char *mqtt_password = "paradise";  // MQTT password for authentication
 const int mqtt_port = 1883;                                               // MQTT port (TCP)
 
 String clientId;
